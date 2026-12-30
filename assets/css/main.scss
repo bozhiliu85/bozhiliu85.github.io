@@ -278,7 +278,19 @@ a { color: var(--bz-accent); }
 }
 .greedy-nav .visible-links a:hover,
 .greedy-nav .visible-links a.active { color: #7fd4cf; }
-.greedy-nav button { color: #dce3e6; }
+.greedy-nav {
+  background: transparent;
+}
+.greedy-nav button {
+  background-color: transparent;
+  color: #dce3e6;
+}
+.hidden-links {
+  background: #fff;
+  border-color: #d9e0e3;
+}
+.hidden-links a { color: #22333b; }
+.hidden-links li { border-bottom: 1px solid #e6ecee; }
 
 /* Two-column 1080px grid with card panels */
 #main {
