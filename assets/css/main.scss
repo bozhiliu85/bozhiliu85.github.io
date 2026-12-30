@@ -482,3 +482,76 @@ a { color: var(--bz-accent); }
 @media (max-width: 400px) {
   .bz-cv-head { grid-template-columns: 1fr; gap: 0.12rem; }
 }
+
+/* Single-layout parity (Home, project detail pages): same card, width and typography */
+#main > .page {
+  width: auto;
+  float: none;
+  margin: 0;
+  padding: 36px 40px;
+  background: var(--bz-paper);
+  border: 1px solid var(--bz-line);
+  border-radius: 6px;
+  min-width: 0;
+}
+#main > .page .page__inner-wrap,
+#main > .page .page__content {
+  width: 100%;
+  float: none;
+  margin: 0;
+  max-width: none;
+}
+#main > .page .page__share { display: none; }
+#main > .page a { color: var(--bz-accent); text-decoration: none; }
+#main > .page a:hover { text-decoration: underline; }
+#main > .page .page__title {
+  font-family: inherit;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: var(--bz-ink);
+}
+#main > .page h2,
+#main > .page h3 {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 28px 0 10px;
+  color: var(--bz-ink);
+}
+#main > .page h2 { font-size: 1.25rem; padding-bottom: 6px; border-bottom: 1px solid var(--bz-line); }
+#main > .page h3 { font-size: 1.05rem; }
+#main > .page p {
+  font-size: .98rem;
+  line-height: 1.8;
+  color: #2c3d45;
+  margin: 0 0 16px;
+}
+#main > .page .bz-intro { color: #4a5b63; font-size: .92rem; }
+#main > .page ul, #main > .page ol { padding-left: 22px; margin: 0 0 16px; }
+#main > .page li { font-size: .93rem; margin: 6px 0; }
+#main > .page table { width: 100%; max-width: 100%; }
+#main > .page td, #main > .page th { word-break: break-word; }
+#main > .page pre { overflow-x: auto; max-width: 100%; }
+#main > .page .bz-figure { margin: 1.2rem 0 1.6rem; max-width: 100%; overflow-x: auto; }
+#main > .page .bz-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #dde4e7;
+  border-radius: 4px;
+  background: #fff;
+}
+#main > .page .bz-figure figcaption {
+  margin-top: .55rem;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: #697a81;
+}
+@media (max-width: 860px) {
+  #main > .page { padding: 24px 24px; }
+  #main > .page .page__title { font-size: 1.7rem; }
+}
