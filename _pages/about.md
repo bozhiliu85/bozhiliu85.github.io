@@ -1,27 +1,31 @@
 ---
 permalink: /
-title: "Welcome to Bozhi`s github website"
+title: "Bozhi Liu"
 excerpt: "About me"
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
 ---
 
-Welcome to my personal homepage! I am Bozhi Liu, a researcher with a focus on machine learning based high dynamic range imaging technology and its applications. My goal is to create more realistic and controllable HDR images and videos through the use of these techniques. 
+Seeing clearly. Judging fairly.
 
-I received my Ph.D. from the University of Nottingham in 2018, and my master’s from Nottingham as well in 2010, and bachelor’s degrees from Nanjing University of Science and Technology (Nanjing) in 2008, respectively. I was born in the beautiful city of Tianjin, China.
+Welcome to my personal homepage! I am Bozhi Liu, a researcher with a focus on machine-learning-based high dynamic range imaging and its applications, and on building the evidence that shows whether AI systems and infrastructure projects actually work.
 
-About Me
-======
-Associate Researcher: I've spent the past six years honing my skills in both research and administration at Shenzhen University. My work encompassed a wide range of topics, from high dynamic range image and video enhancement to image quality assessment and super resolution. I've also been deeply involved in cross-lab collaborations, securing funding, and coordinating with various departments, making sure that the gears of our research machinery ran smoothly.
+## About Me
 
-Visiting Researcher at Uppsala University: My current role as a Visiting Researcher at Uppsala University has provided me with a unique opportunity to delve into the world of deep learning technology applied to high dynamic image processing. I've had the privilege of working with Prof. Orcun Goksel at the Department of Information Technology, exploring new horizons in this exciting field.
+My work spans computational imaging and applied AI — from colour constancy, HDR image and video enhancement, image quality assessment and super-resolution, to medical and industrial vision and the quantitative evaluation of AI systems and large-scale digital infrastructure programmes.
 
-Research Interests
-======
-My academic journey has led me to a diverse range of research interests, including color constancy, high dynamic range image and videos, image quality assessment, and learning-based image & video processing algorithms. These areas continually fuel my drive for innovation and problem-solving.
+Across these settings I care about the whole chain from an idea to a claim that can be checked: designing experiments and metrics that survive scrutiny, stating my own role explicitly, and keeping code, papers and methods inspectable wherever confidentiality allows.
 
-Contact Me
-======
-Thank you for visiting my homepage. If you would like to discuss potential collaborations, explore my research interests, or simply connect, please feel free to reach out. I look forward to engaging in meaningful conversations and contributing to innovative projects in the world of data science.
+## Research Interests
+
+- Colour constancy and illuminant estimation
+- High dynamic range image and video acquisition, reconstruction and tone mapping
+- Image quality assessment and learning-based image & video processing
+- Applied medical and industrial AI, with clinical and engineering evaluation protocols
+- Reproducible evaluation of AI systems and quantitative assessment of AI & digital infrastructure projects
+
+## Contact Me
+
+Thank you for visiting my homepage. If you would like to discuss potential collaborations, explore my research interests, or simply connect, please feel free to reach out at [bozhi.liu@hotmail.com](mailto:bozhi.liu@hotmail.com), or through [LinkedIn](https://linkedin.com/in/bozhiliu85) and [GitHub](https://github.com/bozhiliu85). I look forward to engaging in meaningful conversations and contributing to innovative projects in the world of data science.

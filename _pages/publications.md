@@ -5,12 +5,21 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
-{% endif %}
+<p class="bz-scholar"><strong>Full publication record on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</strong></p>
 
-{% include base_path %}
-
-{% for post in site.publications reversed %}
-  {% include archive-single.html %}
+{% assign pubs = site.publications | sort: "ord" | reverse %}
+{% assign current_year = nil %}
+{% for pub in pubs %}
+  {% if pub.year != current_year %}
+    {% unless forloop.first %}</ul>{% endunless %}
+    <h2>{{ pub.year }}</h2>
+    <ul class="bz-pub-list">
+    {% assign current_year = pub.year %}
+  {% endif %}
+  <li class="bz-pub-item">
+    {{ pub.authors }} <strong>{{ pub.title }}</strong>.{% if pub.venue %} <em>{{ pub.venue }}</em>.{% endif %}
+    {% if pub.paperurl %}<a href="{{ pub.paperurl }}">Paper</a>{% endif %}
+    {% if pub.project %}<a href="{{ pub.project | relative_url }}">Details</a>{% endif %}
+  </li>
 {% endfor %}
+</ul>

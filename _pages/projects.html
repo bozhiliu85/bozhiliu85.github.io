@@ -1,0 +1,41 @@
+---
+layout: archive
+title: "Projects"
+permalink: /projects/
+author_profile: true
+---
+
+{% assign academic = site.portfolio | where: "category", "academic" | where: "listed", true | sort: "sort_year" | reverse %}
+{% assign industry = site.portfolio | where: "category", "industry" | where: "listed", true | sort: "sort_year" | reverse %}
+
+## Academic
+
+<ul class="bz-year-list">
+{% for item in academic %}
+  <li class="bz-year-item">
+    <a href="{{ item.url | relative_url }}">
+      <span class="bz-year">{{ item.year }}</span>
+      <span class="bz-year-title">{{ item.title }}</span>
+      <span class="bz-year-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+
+## Industry
+
+{% if industry.size > 0 %}
+<ul class="bz-year-list">
+{% for item in industry %}
+  <li class="bz-year-item">
+    <a href="{{ item.url | relative_url }}">
+      <span class="bz-year">{{ item.year }}</span>
+      <span class="bz-year-title">{{ item.title }}</span>
+      <span class="bz-year-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="bz-intro">No entries with public materials yet.</p>
+{% endif %}
