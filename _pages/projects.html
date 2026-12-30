@@ -8,7 +8,7 @@ author_profile: true
 {% assign academic = site.portfolio | where: "category", "academic" | where: "listed", true | sort: "sort_year" | reverse %}
 {% assign industry = site.portfolio | where: "category", "industry" | where: "listed", true | sort: "sort_year" | reverse %}
 
-## Academic
+<h2>Academic</h2>
 
 <ul class="bz-year-list">
 {% for item in academic %}
@@ -22,7 +22,7 @@ author_profile: true
 {% endfor %}
 </ul>
 
-## Industry
+<h2>Industry</h2>
 
 {% if industry.size > 0 %}
 <ul class="bz-year-list">
