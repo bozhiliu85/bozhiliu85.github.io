@@ -13,7 +13,7 @@ ORCID and Google Scholar are intentionally excluded from contact/sidebar.
     <p class="author__loc">{{ site.author.location }}</p>
   </div>
   <ul class="bz-sidebar-nav">
-    {% for item in site.navigation.main %}
+    {% for item in site.data.navigation.main %}
     <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
     {% endfor %}
   </ul>
