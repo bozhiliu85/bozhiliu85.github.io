@@ -5,7 +5,7 @@ permalink: /publications/
 author_profile: true
 ---
 
-<p class="bz-scholar"><strong>Full publication record on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</strong></p>
+<p class="bz-scholar"><strong>Full publication record on <a href="https://scholar.google.com/citations?user=TcINOZwAAAAJ&hl=en">Google Scholar</a>.</strong></p>
 
 {% assign pubs = site.publications | sort: "ord" | reverse %}
 {% assign current_year = nil %}

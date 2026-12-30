@@ -41,11 +41,10 @@ author:
   bio              : "Make it visible. Make it verifiable."
   location         : "Beijing, China"
   employer         :
-  googlescholar    : "https://scholar.google.com/citations?user=TcINOZwAAAAJ&hl=en"
   email            : "bozhi.liu@hotmail.com"
   uri              :
   github           : "bozhiliu85"
-  linkedin         : "https://linkedin.com/in/bozhiliu85"
+  linkedin         : "bozhiliu85"
 
 # Reading Files
 include:
