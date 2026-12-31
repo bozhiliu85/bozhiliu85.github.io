@@ -20,7 +20,7 @@ order: 9
 </div>
 
 <div class="bz-nda-notice">
-  <strong>Materials notice.</strong> The system photographs, premix images and software screenshots below are <strong>original project materials</strong> — the project itself is not confidential. The original measurement data and source code are no longer available, so the method is additionally re-implemented and demonstrated on simulated data; the reconstructed pipeline is also verified directly on the original images (Fig. 7).
+  <strong>Materials notice.</strong> The system photographs, premix images and software screenshots below are <strong>original project materials</strong>. The source code was developed under an NDA and cannot be shared, so this page presents the algorithm as a demonstration: the pipeline is re-implemented from the original approach, verified directly on the original images (Fig. 7) and characterised on simulated data.
 </div>
 
 ## Overview
@@ -71,7 +71,7 @@ The interface reports, per material: separation degree, content share and unifor
 
 ## Method reconstruction
 
-Because the original data and code are no longer available, the pipeline was re-implemented from the original approach and verified in two ways: directly on the original images above, and on controlled simulated data.
+Because the source code is covered by an NDA and cannot be shared, the pipeline was re-implemented from the original approach and verified in two ways: directly on the original images above, and on controlled simulated data.
 
 1. **Flatten and binarise.** A global background estimate flattens the illumination; Otsu's threshold on the flattened grey image separates dark material from the light background. The two materials are then split chromatically — the dark non-orange mask carries fibres, the orange mask carries granules — so that shape classification never mixes the two.
 2. **Connected components.** An 8-neighbour labelling turns each mask into individual objects. For every component the area, elongation, bounding-box fill and equivalent diameter are measured.
@@ -114,6 +114,6 @@ The reconstructed metrics separate the three levels exactly as the original syst
 
 ## Scope
 
-The project itself is not confidential; the original photographs, premix images and software screenshots above come from the project's own material. No measurement dataset or source code is published here, and all simulated figures and values serve only to demonstrate and verify the method.
+This page is a demonstration of the algorithm. The source code was developed under an NDA and is not shared; all simulated figures and values serve only to illustrate and verify the method.
 
 [Back to Projects](/projects/)
