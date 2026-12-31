@@ -21,17 +21,42 @@ order: 7
   <span class="bz-tag bz-tag-neutral">IEEE TIP 29, 8490–8505</span>
 </div>
 
-## Research problem and approach
+## Research problem
 
-Eye-tracking ground truth for visual saliency is expensive to collect, so training a large DNN from scratch overfits. Instead of generic pre-training from recognition tasks, this work embeds **task-specific hierarchical knowledge** from existing saliency models into the network.
+Eye-tracking ground truth for visual saliency is expensive to collect, so training a large DNN from scratch overfits. Instead of generic pre-training from recognition tasks, this work embeds **task-specific hierarchical knowledge** from existing saliency models into the network, so that the limited eye-tracking labels only need to tune a small fraction of parameters.
 
-Three teacher models supply learning targets in sequence: a local model (ITTI), a global model (BMS), and a semantic model (DVA). Each sub-network is trained to reproduce its teacher's saliency maps, with the earlier network nested inside the later one so local features carry through. In total about **92.5% of network parameters** are fixed using these generated saliency maps, leaving only ~7.5% to be tuned by the scarce eye-tracking labels. A centre-prior weight map in the loss attaches higher importance to errors near the image centre.
+## Key contributions
 
-## Architecture
+1. **Hierarchical knowledge embedding.** Three teacher models supply learning targets in sequence — a local model (ITTI), a global model (BMS), and a semantic model (DVA) — each used to fix the parameters of a corresponding sub-network before fine-tuning on eye-tracking data.
+2. **Nested sub-networks preserve lower-level cues.** Earlier networks are nested inside later ones and their features are concatenated, so local and global saliency knowledge carries through into the semantic stage; individual predictions approach or exceed their teachers.
+3. **Data-efficient parameter budget.** About **92.5% of network parameters** are fixed using generated saliency maps, leaving only ~7.5% to be tuned by scarce eye-tracking labels.
+4. **Centre-prior weighting in the loss.** A Gaussian centre-prior weight map G emphasizes errors near the image centre, and the model generalizes across four public saliency databases **without database-specific fine-tuning**.
+
+## Network architecture
+
+<figure class="bz-figure">
+  <img src="/images/papers/ehk-local-fig1.jpg" alt="Network architecture to learn knowledge from the local saliency model" />
+  <figcaption>Fig. 1. Network architecture to learn knowledge from the local saliency model Tₗ (ITTI); the five orange convolution layers are fixed by the teacher's saliency maps. Reproduced from Zhou et al., <em>IEEE Transactions on Image Processing</em> 29, 2020.</figcaption>
+</figure>
+
+<figure class="bz-figure">
+  <img src="/images/papers/ehk-global-fig2.png" alt="Network architecture to learn knowledge from the global saliency model" />
+  <figcaption>Fig. 2. Network architecture to learn knowledge from the global saliency model Tg (BMS), reusing the fixed local sub-network and adding four convolution layers. Reproduced from Zhou et al., <em>IEEE Transactions on Image Processing</em> 29, 2020.</figcaption>
+</figure>
+
+<figure class="bz-figure">
+  <img src="/images/papers/ehk-semantic-fig3.png" alt="Network architecture to learn knowledge from the semantic saliency model" />
+  <figcaption>Fig. 3. Network architecture to learn knowledge from the semantic saliency model Ts (DVA), inheriting local and global kernels (orange, yellow) and fixing the red-dotted layers. Reproduced from Zhou et al., <em>IEEE Transactions on Image Processing</em> 29, 2020.</figcaption>
+</figure>
 
 <figure class="bz-figure">
   <img src="/images/papers/ehk-architecture-fig4.png" alt="Overall network architecture for hierarchical knowledge embedding" />
-  <figcaption>Fig. 4. Overall network architecture: local, global and semantic sub-networks are nested hierarchically, their features concatenated before the final layers, and the output supervised by both saliency and fixation maps. Reproduced from Zhou et al., <em>IEEE Transactions on Image Processing</em> 29, 2020.</figcaption>
+  <figcaption>Fig. 4. Overall network architecture to predict visual saliency: local, global and semantic sub-networks are nested hierarchically, their features concatenated before the final layers, and the output supervised by both saliency and fixation maps. Reproduced from Zhou et al., <em>IEEE Transactions on Image Processing</em> 29, 2020.</figcaption>
+</figure>
+
+<figure class="bz-figure">
+  <img src="/images/papers/ehk-weightmap-fig5.png" alt="Illustration of the centre-prior weight map G" />
+  <figcaption>Fig. 5. Illustration of the centre-prior weight map G (160 × 120, μx = 77.63, μy = 57.17, σx = 40.94, σy = 24.90; range scaled to [0, 255] for display). Reproduced from Zhou et al., <em>IEEE Transactions on Image Processing</em> 29, 2020.</figcaption>
 </figure>
 
 ## Selected results

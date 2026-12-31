@@ -21,17 +21,22 @@ order: 5
   <span class="bz-tag bz-tag-neutral">CVPR 2020, 3616–3625</span>
 </div>
 
-## Research problem and approach
+## Research problem
 
 Under a single illuminant, any patch of a scene should yield the same illuminant estimate. Direct CNN regression from image content violates this: different scene contents lead to different predictions. IGTN reframes colour constancy as **deep metric learning** — first embed images into an illuminant-consistent and discriminative feature (ICDF) space, then estimate the illuminant value from that embedding.
 
-A Deep Illuminant Network (DIN) combines AlexNet semantic features (up to FC6) with a **learnable colour histogram** whose bin centres and widths are trained end-to-end, pooled at three spatial pyramid scales. Three weight-sharing DINs form a triplet network trained with illuminant-guided triplet loss and angular loss: images under the same or similar illuminant are pulled together regardless of scene content, while images under different illuminants are pushed apart. Feature grouping and illuminant estimation are trained jointly, with no separate illuminant-clustering step.
+## Key contributions
 
-## Architecture
+1. **A new perspective on deep colour constancy.** A good feature representation should be consistent for images under the same or similar illuminant, discriminative across different illuminants, and insensitive to variation in image content.
+2. **Illuminant-Guided Triplet Network (IGTN).** Deep metric learning produces Illuminant Consistent and Discriminative Features (ICDF), so illuminant grouping no longer depends on scene semantics.
+3. **End-to-end training without a separate illuminant-clustering module.** Feature embedding and illuminant estimation are learned jointly, using illuminant-guided triplet loss and angular loss over three weight-sharing Deep Illuminant Networks (DINs).
+4. **State-of-the-art results on two public benchmarks** and demonstrated robustness to content and exposure variation, including multi-exposure HDR scenes.
+
+## Network architecture
 
 <figure class="bz-figure">
   <img src="/images/papers/igtn-architecture-fig1.png" alt="Illuminant-Guided Triplet Network architecture" />
-  <figcaption>Fig. 1. Architecture of the Illuminant-Guided Triplet Network (IGTN): three weight-sharing Deep Illuminant Networks map inputs into the ICDF space, from which the illuminant is estimated. Reproduced from Xu et al., <em>CVPR 2020</em>, 3616–3625.</figcaption>
+  <figcaption>Fig. 1. Architecture of the Illuminant-Guided Triplet Network (IGTN): three weight-sharing Deep Illuminant Networks combine AlexNet semantic features (up to FC6) with a learnable colour histogram pooled at three spatial pyramid scales, mapping inputs into the ICDF space from which the illuminant is estimated. Reproduced from Xu et al., <em>CVPR 2020</em>, 3616–3625.</figcaption>
 </figure>
 
 ## Selected results

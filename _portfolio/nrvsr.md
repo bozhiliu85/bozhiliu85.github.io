@@ -21,17 +21,32 @@ order: 4
   <span class="bz-tag bz-tag-neutral">ICIG 2021, LNCS 12890, 353–365</span>
 </div>
 
-## Research problem and approach
+## Research problem
 
-CNN-based video super-resolution (VSR) amplifies noise when applied to noisy low-resolution frames, while existing noise-robust methods require paired clean/noisy training data. NRVSR removes that requirement: the network is trained **only on clean images** and still super-resolves noisy inputs at test time.
+CNN-based video super-resolution (VSR) amplifies noise when applied to noisy low-resolution frames, while existing noise-robust methods require paired clean/noisy training data. NRVSR removes that requirement: the network is trained **only on clean images** and still super-resolves noisy inputs at test time, handling both additive Gaussian and multiplicative speckle noise.
 
-The key component is a **non-local spatio-temporal module** that performs motion estimation and compensation by matching patches between the reference and neighbouring frames. Because image signal is correlated across frames while noise is assumed uncorrelated, non-local matching both aligns motion and suppresses noise; the noise level is estimated at test time to set the Gaussian kernel scale automatically. Multiple inter-frame feature fusion blocks then aggregate complementary information from the aligned frames before a reconstruction module (RFAnet) maps the fused features to the high-resolution output.
+## Key contributions
 
-## Architecture
+1. **Clean-data-only training for noise-robust VSR.** No noisy samples or clean/noisy pairs enter training, yet the model suppresses noise while recovering high-resolution detail at test time.
+2. **Non-local spatio-temporal module for joint alignment and denoising.** Patch matching between the reference and neighbouring frames serves two purposes at once: motion estimation/compensation, and noise suppression based on the assumption that image signal is correlated across frames while noise is uncorrelated.
+3. **Test-time noise-level estimation.** The estimated noise level automatically sets the Gaussian kernel scale used in non-local matching, so a single clean-trained model adapts to different noise strengths and types.
+4. **Inter-frame feature fusion block (IFFFB)** aggregates complementary information from the aligned frames before a reconstruction module (RFAnet) maps fused features to the high-resolution output.
+
+## Network architecture
 
 <figure class="bz-figure">
-  <img src="/images/papers/nrvsr-architecture-fig2.png" alt="NRVSR framework" />
-  <figcaption>Fig. 2. The NRVSR framework: non-local spatio-temporal alignment, stacked inter-frame feature fusion modules, and a reconstruction model. Reproduced from Zhou et al., <em>ICIG 2021</em>, LNCS 12890, 353–365.</figcaption>
+  <img src="/images/papers/nrvsr-fig2.png" alt="NRVSR overall framework" />
+  <figcaption>Fig. 2. The NRVSR framework: a non-local spatio-temporal module, stacked inter-frame feature fusion modules, and a reconstruction model. Reproduced from Zhou et al., <em>ICIG 2021</em>, LNCS 12890, 353–365.</figcaption>
+</figure>
+
+<figure class="bz-figure">
+  <img src="/images/papers/nrvsr-fig3.png" alt="Framework of the non-local spatio-temporal module" />
+  <figcaption>Fig. 3. Framework of the non-local spatio-temporal module: reference frame Xᵗ and neighbouring frames Xᵗ⁻¹, Xᵗ⁺¹ are reshaped and matched through softmax similarity to produce aligned representations Zᵗ⁻¹, Zᵗ, Zᵗ⁺¹. Reproduced from Zhou et al., <em>ICIG 2021</em>, LNCS 12890, 353–365.</figcaption>
+</figure>
+
+<figure class="bz-figure">
+  <img src="/images/papers/nrvsr-fig4.png" alt="Structure of one Inter-Frame Feature Fusion Block" />
+  <figcaption>Fig. 4. Structure of one Inter-Frame Feature Fusion Block (IFFFB): 3 × 3 convolutions and concatenation aggregate features across the five input frames. Reproduced from Zhou et al., <em>ICIG 2021</em>, LNCS 12890, 353–365.</figcaption>
 </figure>
 
 ## Selected results

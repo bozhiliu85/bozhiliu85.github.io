@@ -21,13 +21,23 @@ order: 1
   <span class="bz-tag bz-tag-neutral">Signal Processing: Image Communication 102 (2022) 116595</span>
 </div>
 
-## Research problem and approach
+## Research problem
 
-Tone mapping compresses HDR radiance maps into standard dynamic range images for display. Traditional operators need tedious per-image parameter tuning, while supervised deep methods lack paired HDR/SDR ground truth and typically learn from targets selected by an image-quality metric (TMQI) among existing tone-mapping results — a choice that can suppress local detail.
+Tone mapping compresses HDR radiance maps for display. Traditional operators need tedious per-image parameter tuning, while supervised deep methods lack paired HDR/SDR ground truth and usually learn from targets picked by an image-quality metric (TMQI) among existing tone-mapping results — a choice that can suppress local detail. RASSDL removes both the manual tuning and the external ground truth by generating the training target from the input image itself.
 
-RASSDL trains a CNN on local image patches with a **self-supervising target generated from the input itself**. Linear mapping (LM) preserves relative contrast and naturalness but loses detail; histogram equalization mapping (HEM) reveals fine detail but tends to over-enhance. For each patch, the target is a combination of LM and HEM weighted by an adaptive parameter α estimated from the patch's information content (KL divergence between its histogram and a uniform distribution). A VGG perceptual loss replaces pixel-wise MSE, and a long skip connection with three ResBlocks (concatenation rather than addition) keeps the network fully convolutional — parameter-free and applicable to images of arbitrary size.
+## Key contributions
 
-## Architecture
+1. **Region-adaptive self-supervising target.** Linear mapping (LM) preserves relative contrast and naturalness but loses fine detail; histogram equalization mapping (HEM) reveals detail but over-enhances smooth regions. For each local patch, RASSDL forms a target as an LM–HEM blend whose weight α is computed from the patch's information content, measured by the KL divergence between its normalized histogram and a uniform distribution.
+2. **VGG perceptual loss** replaces pixel-wise MSE, so the network learns perceptually plausible detail rather than averaging away texture.
+3. **Fully convolutional, parameter-free architecture** with a long skip connection and three ResBlocks combined by concatenation (rather than addition), applicable to HDR images of arbitrary size without per-image parameter tuning.
+4. **Comprehensive subjective and objective validation** against 14 classical and state-of-the-art TMOs on three HDR databases, including a 30-subject pairwise MOS experiment, with an explicit account of the online self-supervised training cost.
+
+## Network architecture
+
+<figure class="bz-figure">
+  <img src="/images/rassdl/lm-hem-interpolation-fig1.png" alt="Adaptive interpolation between linear mapping and histogram equalization mapping" />
+  <figcaption>Fig. 1. Different mapping results of two example patches: 1 denotes LM, 6 denotes HEM, and 2–5 are intermediate mappings, illustrating how the adaptive parameter α balances naturalness and detail visibility. Reproduced from Zhou et al., <em>Signal Processing: Image Communication</em> 102 (2022) 116595.</figcaption>
+</figure>
 
 <figure class="bz-figure">
   <img src="/images/rassdl/architecture-fig5.jpg" alt="RASSDL tone mapping network architecture" />
@@ -54,6 +64,6 @@ RASSDL ranks first in TMQI on HDR-Eye and Anyhere, first in MOS (30-subject pair
 ## Code and citation
 
 - **Code:** [github.com/bozhiliu85/RASSDL](https://github.com/bozhiliu85/RASSDL) (Python / PyTorch; data preprocessing, training and reproduction scripts)
-- **Paper:** Zhou, F., Liao, G., Duan, J., **Liu, B.**, & Qiu, G. (2022). *Tone mapping high dynamic range images based on region-adaptive self-supervised deep learning.* **Signal Processing: Image Communication**, 102, 116595. [https://doi.org/10.1016/j.image.2021.116595](https://doi.org/10.1016/j.image.2021.116595) — corresponding author
+- **Paper:** Zhou, F., Liao, G., Duan, J., **Liu, B.**, &amp; Qiu, G. (2022). *Tone mapping high dynamic range images based on region-adaptive self-supervised deep learning.* **Signal Processing: Image Communication**, 102, 116595. [https://doi.org/10.1016/j.image.2021.116595](https://doi.org/10.1016/j.image.2021.116595) — corresponding author
 
 [Back to Projects](/projects/)

@@ -21,15 +21,37 @@ order: 3
   <span class="bz-tag bz-tag-neutral">Pattern Recognition Letters 184 (2024) 148–154</span>
 </div>
 
-## Research problem and approach
+## Research problem
 
-Reconstructing an HDR image from multiple differently exposed LDR photographs is hard in dynamic scenes: moving objects are misaligned across exposures, which produces ghosting and blur. Existing deep methods devote most of their capacity to alignment and merging. HDRfeat instead shifts the parameter budget to **feature extraction**: a channel-wise hierarchical extractor expands channels at the same spatial scale (avoiding alignment loss from downsampling), a sequential residual attention block injects the medium-exposure reference into short and long exposures (channel attention then spatial attention), and a lightweight dilated residual feature distillation (RFDB) head reconstructs the HDR image.
+Reconstructing an HDR image from multiple differently exposed LDR photographs is hard in dynamic scenes: moving objects are misaligned across exposures, which produces ghosting and blurring. Most deep methods devote their capacity to alignment and merging. HDRfeat shifts the parameter budget to **feature extraction**, showing that richer contextual features make the subsequent merging stage both simpler and more accurate.
 
-## Architecture
+## Key contributions
+
+1. **Channel-wise hierarchical rich feature extraction.** Instead of a spatial/level-of-detail hierarchy that downsamples and risks alignment loss, the extractor expands channels within the same spatial scale, preserving fine motion cues from the short- and long-exposure inputs.
+2. **Sequential residual attention blocks.** Two shared-weight blocks apply channel attention followed by spatial attention, injecting the medium-exposure reference features into the target exposures so that the network concentrates on regions with large motion.
+3. **Lightweight dilated RFDB merger.** The cumbersome dilated residual dense blocks (DRDBs) are replaced by residual feature distillation blocks extended with 2-dilated convolutions, shallow residual blocks and enhanced spatial attention (ESA), capturing wider context at lower computational cost.
+4. **End-to-end reconstruction without explicit registration or optical flow**, supported by ablation experiments on attention order and extractor depth and by state-of-the-art results on public benchmarks.
+
+## Network architecture
 
 <figure class="bz-figure">
-  <img src="/images/hdrfeat/our_model_3d_1.svg" alt="HDRfeat network architecture" />
-  <figcaption>Fig. 2. Proposed network architecture: channel-wise hierarchical rich feature extraction with sequential attention blocks, followed by residual feature distillation for HDR reconstruction. Reproduced from Zhu et al., <em>Pattern Recognition Letters</em> 184 (2024) 148–154.</figcaption>
+  <img src="/images/hdrfeat/our_model_3d_1.svg" alt="HDRfeat overall network architecture" />
+  <figcaption>Fig. 2. Proposed network architecture: channel-wise hierarchical rich feature extraction with sequential attention blocks, followed by HDR reconstruction via residual feature distillation. Reproduced from Zhu et al., <em>Pattern Recognition Letters</em> 184 (2024) 148–154.</figcaption>
+</figure>
+
+<figure class="bz-figure">
+  <img src="/images/hdrfeat/AttentionResidual.svg" alt="Residual attention module bringing reference features into target features" />
+  <figcaption>Fig. 3. Residual attention module: attention from the medium-exposed reference features is brought into the short- or long-exposed target features. Reproduced from Zhu et al., <em>Pattern Recognition Letters</em> 184 (2024) 148–154.</figcaption>
+</figure>
+
+<figure class="bz-figure">
+  <img src="/images/hdrfeat/attention-detail-fig4.png" alt="Details of channel attention and spatial attention" />
+  <figcaption>Fig. 4. Spatial attention pools location-wise average/max features and gates a 7 × 7 convolution with sigmoid; channel attention pools feature-layer-wise average/max features through shared-weight MLPs (64–4–64). Reproduced from Zhu et al., <em>Pattern Recognition Letters</em> 184 (2024) 148–154.</figcaption>
+</figure>
+
+<figure class="bz-figure">
+  <img src="/images/hdrfeat/ablation-fig5.svg" alt="Feature-extractor architectures compared in the ablation study" />
+  <figcaption>Architectures compared in the ablation study of the feature extraction network, with varying depths and with/without attention modules. Reproduced from Zhu et al., <em>Pattern Recognition Letters</em> 184 (2024) 148–154 (arXiv Fig. 5 / published Fig. 8).</figcaption>
 </figure>
 
 ## Selected results
@@ -45,7 +67,7 @@ Average inference: **51.67 ms**, **1,664.91k parameters**. Ablation: depth 3 wit
 
 <figure class="bz-figure">
   <img src="/images/hdrfeat/comparison2.png" alt="Visual comparison on dynamic scenes" />
-  <figcaption>Fig. 6. Visual comparison on the Kalantari test set. Arrows highlight ghosting and boundary artifacts; HDRfeat preserves the occluded car-door region with minimal artifacts. Reproduced from Zhu et al., <em>Pattern Recognition Letters</em> 184 (2024) 148–154.</figcaption>
+  <figcaption>Visual comparison on the Kalantari test set. Arrows highlight ghosting and boundary artifacts; HDRfeat preserves the occluded car-door region with minimal artifacts. Reproduced from Zhu et al., <em>Pattern Recognition Letters</em> 184 (2024) 148–154.</figcaption>
 </figure>
 
 ## Code and citation
