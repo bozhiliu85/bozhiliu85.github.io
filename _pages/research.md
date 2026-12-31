@@ -16,8 +16,8 @@ A digital camera measures reflected light: the RGB value recorded at each pixel 
 Accurate illuminant estimation is the first step of colour-correct image pipelines — without it, white balance, colour transfer and cross-camera matching all inherit the bias.
 
 <figure class="bz-figure">
-  <img src="/images/research/cc-ai.jpg" alt="Cartoon illustration: the same shirt photographed under warm sunset light and cool daylight produces two different camera images, while the observer perceives the same colours" />
-  <figcaption>The colour constancy problem in one picture: the same shirt photographed under warm sunset light and cool daylight yields two different camera images, yet a human observer perceives the same colours in both — estimating the illuminant is what closes this gap (AI-generated illustration).</figcaption>
+  <img src="/images/research/cc-poster.jpg" alt="Cartoon illustration: the same shirt photographed under warm sunset light and cool daylight produces two different camera images, while the observer perceives the same colours" />
+  <figcaption>The colour constancy problem: one garden scene recorded under bluish, yellowish, reddish and neutral light yields four different images, while an observer perceives one garden — estimating the illuminant RGB from a single image, then correcting, closes the gap. Bottom: the method families, from statistical priors to classification and deep metric learning.</figcaption>
 </figure>
 
 The classification-based pipeline I developed in my Ph.D. work runs in four steps: **(1)** extract the white-patch colour (*R*ᴡ, *G*ᴡ, *B*ᴡ) from training images — the RGB values of the most reflective neutral surface in the scene; **(2)** cluster these white-patch colours in RGB space into illuminant classes; **(3)** for a new image, extract features and let a classifier — a random forest in my 2015 method — predict which illuminant class it belongs to; **(4)** apply that class's colour-correction transform to render the image as if under a canonical illuminant. Later work replaced the hand-crafted features and the classifier with deep networks trained end-to-end, but the estimate-then-correct structure stayed the same.
@@ -41,8 +41,8 @@ This is where my research started: my Ph.D. thesis at Nottingham was *Colour Ima
 Real-world scenes span five or more orders of magnitude of luminance, from deep shadows to bright highlights, while cameras and displays capture and reproduce only a small window of that range. HDR imaging bridges this gap in three directions: recovering the camera response function so multiple exposures can be fused, reconstructing a full HDR image from limited inputs, and tone mapping — compressing the HDR result back into a displayable range without losing the percept of dynamic range. Each direction is a trade-off between faithfulness to the scene, computational cost and robustness to real capture conditions.
 
 <figure class="bz-figure">
-  <img src="/images/research/hdr-ai.jpg" alt="Cartoon illustration: a camera on a tripod facing a scene with a blazing sun and deep shadows, with bracketed exposures merging into one vivid photo" />
-  <figcaption>The HDR gap in one picture: the scene spans blazing highlights and deep shadows, the camera's viewfinder shows a washed-out version, and several exposure-bracketed captures are fused into one vivid, balanced result (AI-generated illustration).</figcaption>
+  <img src="/images/research/hdr-poster.jpg" alt="Cartoon illustration: a camera on a tripod facing a scene with a blazing sun and deep shadows, with bracketed exposures merging into one vivid photo" />
+  <figcaption>The HDR chain: bracketed under- and over-exposed captures are merged into one HDR image; tone mapping and inverse tone mapping then move results between HDR and conventional displays.</figcaption>
 </figure>
 
 ### My work
@@ -60,8 +60,8 @@ My HDR work covers the full chain from academic methods to industrial systems:
 Quality is inherently subjective: the same image receives different scores from different observers, and "good quality" has no ground truth the way a correct label does. IQA therefore has to learn the relationship between image statistics and human judgement — and the judgement itself has to be collected first, through subjective experiments. The task is hardest for synthesized images such as super-resolved ones, whose artifacts are unlike the classical distortions IQA models were designed for. Visual saliency asks the complementary question: instead of how good an image looks, where do human observers actually look? Both tasks model human perception, and both are constrained by scarce, expensive human-labelled data.
 
 <figure class="bz-figure">
-  <img src="/images/research/iqa-ai.jpg" alt="Cartoon illustration: observers judging displayed pictures, one crisp with a golden attention glow, one blurry and blocky" />
-  <figcaption>Modelling human perception in one picture: observers judge the same content differently, the crisp image draws attention with a golden glow where people look, and the blurry, blocky copy earns a frown — subjective judgement is the ground truth the models must learn to predict (AI-generated illustration).</figcaption>
+  <img src="/images/research/iqa-poster.jpg" alt="Cartoon illustration: observers judging displayed pictures, one crisp with a golden attention glow, one blurry and blocky" />
+  <figcaption>How the field models perception: human scores (MOS) collected on distorted variants define quality as ground truth, objective models learn to predict them, and visual saliency predicts where observers look — all constrained by scarce eye-fixation data.</figcaption>
 </figure>
 
 ### My work
@@ -76,8 +76,8 @@ Quality is inherently subjective: the same image receives different scores from 
 Medical imaging turns physical measurements into diagnostic evidence, and deep learning now helps detect, segment and classify disease from that evidence. The scientific difficulty is less the network than the data: expert annotation is scarce and expensive, scanners and clinical centres shift the data distribution, and errors have clinical consequences — so annotation protocols, physician-in-the-loop evaluation and explicit human boundaries are part of the method itself, not afterthoughts. My medical imaging work spans histopathology, radiology and, most recently, industrial clinical AI systems.
 
 <figure class="bz-figure">
-  <img src="/images/research/medical-ai.jpg" alt="Cartoon illustration: a doctor and an AI assistant reviewing MRI, X-ray, histopathology and ultrasound scans on a lightbox wall" />
-  <figcaption>Medical imaging AI in one picture: scans from multiple modalities — MRI, X-ray, histopathology and ultrasound — meet clinician-in-the-loop AI assistance (AI-generated illustration).</figcaption>
+  <img src="/images/research/medical-poster.jpg" alt="Cartoon illustration: a doctor and an AI assistant reviewing MRI, X-ray, histopathology and ultrasound scans on a lightbox wall" />
+  <figcaption>The task landscape of medical image processing: detection and classification, segmentation, enhancement, and structured reporting, embedded in a clinical pipeline from acquisition to physician-in-the-loop validation. Scan imagery is synthetic, shown for illustration only.</figcaption>
 </figure>
 
 ### My work
