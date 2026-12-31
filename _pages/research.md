@@ -16,8 +16,8 @@ A digital camera measures reflected light: the RGB value recorded at each pixel 
 Accurate illuminant estimation is the first step of colour-correct image pipelines — without it, white balance, colour transfer and cross-camera matching all inherit the bias.
 
 <figure class="bz-figure">
-  <img src="/images/papers/igtn-architecture-fig1.png" alt="IGTN architecture: deep illuminant network with metric learning" />
-  <figcaption>IGTN — a deep illuminant network trained with an illuminant-guided triplet loss, so features stay consistent for the same illuminant and discriminative between illuminants.</figcaption>
+  <img src="/images/research/colour-constancy-illuminants.jpg" alt="The same garden scene captured under bluish, yellowish, reddish and neutral illumination" />
+  <figcaption>The same scene captured under bluish, yellowish, reddish and neutral illumination: a colour-constant observer perceives the same garden, while a camera records four different images — estimating the illuminant is what closes this gap (illustrative figure).</figcaption>
 </figure>
 
 ### My work
@@ -38,8 +38,8 @@ This is where my research started: my Ph.D. thesis at Nottingham was *Colour Ima
 Real-world scenes span five or more orders of magnitude of luminance, from deep shadows to bright highlights, while cameras and displays capture and reproduce only a small window of that range. HDR imaging bridges this gap in three directions: recovering the camera response function so multiple exposures can be fused, reconstructing a full HDR image from limited inputs, and tone mapping — compressing the HDR result back into a displayable range without losing the percept of dynamic range. Each direction is a trade-off between faithfulness to the scene, computational cost and robustness to real capture conditions.
 
 <figure class="bz-figure">
-  <img src="/images/hdrfeat/comparison2.png" alt="HDR reconstruction from multi-exposed LDR images compared with other methods" />
-  <figcaption>Reconstructing HDR from three exposure-bracketed LDR inputs (top left): the tone-mapped result recovers detail in both highlights and shadows, outperforming competing methods against ground truth.</figcaption>
+  <img src="/images/research/hdr-dynamic-range.png" alt="Dynamic range of real scenes versus human vision, cameras and displays" />
+  <figcaption>Why HDR is needed: real scenes span about fourteen orders of magnitude of luminance, while consumer cameras capture roughly three and conventional displays reproduce two to three — HDR imaging works across capture, reconstruction and display to close this gap (illustrative figure).</figcaption>
 </figure>
 
 ### My work
@@ -61,8 +61,8 @@ My HDR work covers the full chain from academic methods to industrial systems:
 Quality is inherently subjective: the same image receives different scores from different observers, and "good quality" has no ground truth the way a correct label does. IQA therefore has to learn the relationship between image statistics and human judgement — and the judgement itself has to be collected first, through subjective experiments. The task is hardest for synthesized images such as super-resolved ones, whose artifacts are unlike the classical distortions IQA models were designed for. Visual saliency asks the complementary question: instead of how good an image looks, where do human observers actually look? Both tasks model human perception, and both are constrained by scarce, expensive human-labelled data.
 
 <figure class="bz-figure">
-  <img src="/images/papers/sis-std-fig5.png" alt="Structure and texture decomposition of images for quality assessment" />
-  <figcaption>Structure–texture decomposition separates an image into structure, texture and artifact layers; measuring each layer separately makes the quality metric better aligned with what observers actually perceive.</figcaption>
+  <img src="/images/research/iqa-saliency-overview.svg" alt="How image quality assessment and visual saliency are studied: subjective data, objective models and saliency prediction" />
+  <figcaption>How the field approaches perception: human judgement is collected as the ground truth, objective models learn to predict it, and visual saliency predicts where observers look — all constrained by scarce human-labelled data.</figcaption>
 </figure>
 
 ### My work

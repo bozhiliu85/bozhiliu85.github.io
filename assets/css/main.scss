@@ -437,6 +437,7 @@ a { color: var(--bz-accent); }
 .archive pre { overflow-x: auto; max-width: 100%; }
 .archive .bz-figure { max-width: 100%; overflow-x: auto; }
 .archive .bz-figure img { width: 100%; max-width: 100%; height: auto; }
+.archive img { max-width: 100%; height: auto; }
 
 @media (max-width: 860px) {
   #main { grid-template-columns: 1fr; gap: 18px; }
