@@ -33,7 +33,7 @@ As **Project Lead**, I led requirements analysis, technical solution design, tea
 
 ## Outcome
 
-A real-time HDR exposure approach based on U-Net-style networks was deployed on first-generation Ascend AI chips. Detailed benchmarks and implementation files remain under NDA.
+A real-time HDR exposure approach based on U-Net-style networks was deployed on first-generation Ascend AI chips. Detailed benchmarks and implementation files remain under NDA. An open PyTorch re-implementation of the algorithmic core, built afterwards on public data, is available separately: [PLISR-Net](/projects/plisrnet/).
 
 ## Method in diagrams &amp; words
 
