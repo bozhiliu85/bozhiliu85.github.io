@@ -368,7 +368,7 @@ a { color: var(--bz-accent); }
   text-align: left;
   border-top: 1px solid var(--bz-line);
 }
-#main ul.author__urls { padding-top: 0; border-top: 0; }
+#main ul.author__urls { display: block; padding-top: 0; border-top: 0; }
 #main .bz-sidebar-nav li,
 #main ul.author__urls li {
   display: block;
