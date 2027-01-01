@@ -74,5 +74,6 @@ Average inference: **51.67 ms**, **1,664.91k parameters**. Ablation: depth 3 wit
 
 - **Code:** [github.com/CAiM-lab/HDRfeat](https://github.com/CAiM-lab/HDRfeat) (MIT; includes pretrained model and reconstructed results)
 - **Paper:** Zhu, L., Zhou, F., **Liu, B.**, &amp; Goksel, O. (2024). *HDRfeat: A feature-rich network for high dynamic range image reconstruction.* **Pattern Recognition Letters**, 184, 148–154. [https://doi.org/10.1016/j.patrec.2024.06.019](https://doi.org/10.1016/j.patrec.2024.06.019) — **corresponding author**
+- **Supervision:** First author Zhu Lingkai was a graduate student at Uppsala University, jointly supervised with Prof. Orcun Goksel.
 
 [Back to Projects](/projects/)

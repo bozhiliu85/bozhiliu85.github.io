@@ -184,7 +184,7 @@ Seven granted patents: five invention patents and two utility models.
   <ul class="bz-cv-plain">
     <li><strong>Ph.D. students, Shenzhen University:</strong> Luo Hongming, Tang Wenming</li>
     <li><strong>Ph.D. student, Peng Cheng Laboratory:</strong> Cao Gaofeng</li>
-    <li><strong>Graduate student, Uppsala University:</strong> Zhu Lingkai (jointly supervised with Prof. Orcun Goksel)</li>
+    <li><strong>Graduate student, Uppsala University:</strong> Zhu Lingkai</li>
     <li><strong>Master's students, Shenzhen University:</strong> Su Jingying, Lu Zitao, Chen Qun, Yao Rongguo, Zhang Bangwen, Liao Guangsen, Huang Peihuan</li>
   </ul>
 </div>
