@@ -20,21 +20,14 @@ Accurate illuminant estimation is the first step of colour-correct image pipelin
   <figcaption>The colour constancy problem: one garden scene recorded under bluish, yellowish, reddish and neutral light yields four different images, while an observer perceives one garden — estimating the illuminant RGB from a single image, then correcting, closes the gap. Bottom: the method families, from statistical priors to classification and deep metric learning.</figcaption>
 </figure>
 
-The classification-based pipeline I developed in my Ph.D. work runs in four steps: **(1)** extract the white-patch colour (*R*ᴡ, *G*ᴡ, *B*ᴡ) from training images — the RGB values of the most reflective neutral surface in the scene; **(2)** cluster these white-patch colours in RGB space into illuminant classes; **(3)** for a new image, extract features and let a classifier — a random forest in my 2015 method — predict which illuminant class it belongs to; **(4)** apply that class's colour-correction transform to render the image as if under a canonical illuminant. Later work replaced the hand-crafted features and the classifier with deep networks trained end-to-end, but the estimate-then-correct structure stayed the same.
-
-<figure class="bz-figure">
-  <img src="/images/research/colour-constancy-workflow.png" alt="Classification-based colour constancy workflow: white-patch colour clustering and illuminant classification" />
-  <figcaption>Principle of the classification-based colour constancy workflow from my Ph.D. work: white-patch colours from training images are clustered into illuminant classes (bottom left); for a testing image, extracted features are classified into an illuminant class, which drives the colour correction.</figcaption>
-</figure>
-
 ### My work
 
-This is where my research started: my Ph.D. thesis at Nottingham was *Colour Image Understanding: Colour Constancy*.
+This is where my research started: my Ph.D. thesis at Nottingham was *Colour Image Understanding: Colour Constancy*. The classification-based method I developed then — white-patch clustering plus random-forest illuminant classification — has its own project page:
 
 - [**IGTN: end-to-end illuminant estimation via deep metric learning**](/projects/igtn/) (CVPR 2020) — illuminant-consistent and discriminative features trained with a triplet loss.
 - **Deep reinforcement learning-based patch selection** (Image and Vision Computing 2019) — learning which image patches carry reliable illuminant cues.
-- **A classification method for estimating the illuminant of an image** (VCIP 2016) — extending classification to continuous estimation.
-- **Illuminant classification based on random forest** (MVA 2015) — casting estimation as classification over a sampled illuminant space.
+- [**A classification method for estimating the illuminant of an image**](/projects/illuminant-classification/) (IEEE VCIP 2016, oral · Best 10% Paper Award) — extending my classification framework to continuous estimation.
+- [**Illuminant classification based on random forest**](/projects/illuminant-classification/) (MVA 2015) — casting estimation as classification over a sampled illuminant space.
 
 ## High dynamic range (HDR) imaging
 
