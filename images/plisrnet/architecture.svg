@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 575" font-family="Helvetica, Arial, sans-serif">
+  <!-- PLISR-Net paper-style architecture figure -->
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37474f"/>
+    </marker>
+    <marker id="arl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a93226"/>
+    </marker>
+  </defs>
+  <style>
+    .t-img  { fill:#f6e3d3; stroke:#37474f; stroke-width:1.3; }
+    .t-feat { fill:#d7e5ee; stroke:#37474f; stroke-width:1.3; }
+    .op     { fill:#ffffff; stroke:#37474f; stroke-width:1.2; }
+    .lblbox { fill:#ffffff; stroke:#78909c; stroke-width:1; }
+    .grp    { fill:#fafbfc; stroke:#90a4ae; stroke-width:1.1; stroke-dasharray:6 4; }
+    .flow   { stroke:#37474f; stroke-width:1.4; fill:none; marker-end:url(#ar); }
+    .skip   { stroke:#78909c; stroke-width:1.3; fill:none; stroke-dasharray:5 4; marker-end:url(#ar); }
+    .lossln { stroke:#a93226; stroke-width:1.2; fill:none; stroke-dasharray:4 3; marker-end:url(#arl); }
+    .loss   { fill:#a93226; font-size:11.5px; font-weight:600; }
+    .t1     { font-size:12.5px; font-weight:600; fill:#22333b; }
+    .t2     { font-size:10.5px; fill:#546e7a; }
+    .plus   { fill:#ffffff; stroke:#37474f; stroke-width:1.4; }
+    .ptxt   { font-size:14px; font-weight:700; fill:#37474f; }
+  </style>
+
+  <!-- ================= Stage 1 group ================= -->
+  <rect class="grp" x="222" y="66" width="358" height="172" rx="8"/>
+  <text class="t1" x="238" y="86">Stage 1 · 2×</text>
+
+  <!-- ================= Stage 2 group ================= -->
+  <rect class="grp" x="742" y="66" width="368" height="172" rx="8"/>
+  <text class="t1" x="758" y="86">Stage 2 · 4×</text>
+
+  <!-- ================= input & stem ================= -->
+  <text class="t2" x="50" y="82" text-anchor="middle">low-light LR input</text>
+  <text class="t1" x="50" y="98" text-anchor="middle">Input</text>
+  <rect class="t-img" x="42" y="110" width="16" height="80"/>
+  <text class="t2" x="50" y="212" text-anchor="middle">3×H×W</text>
+
+  <rect class="op" x="90" y="122" width="88" height="56" rx="5"/>
+  <text class="t1" x="134" y="145" text-anchor="middle">Stem</text>
+  <text class="t2" x="134" y="160" text-anchor="middle">Conv 3×3 ×2</text>
+  <text class="t2" x="134" y="173" text-anchor="middle">LeakyReLU</text>
+  <line class="flow" x1="58" y1="150" x2="88" y2="150"/>
+
+  <rect class="t-feat" x="196" y="110" width="40" height="80"/>
+  <text class="t2" x="216" y="212" text-anchor="middle">F₀ · 32×H×W</text>
+  <line class="flow" x1="178" y1="150" x2="194" y2="150"/>
+
+  <!-- ================= stage 1 ================= -->
+  <rect class="op" x="244" y="104" width="86" height="92" rx="5"/>
+  <text class="t1" x="287" y="127" text-anchor="middle">Upsample</text>
+  <text class="t2" x="287" y="142" text-anchor="middle">Bilinear ↑2×</text>
+  <text class="t2" x="287" y="157" text-anchor="middle">Conv 3×3</text>
+  <text class="t2" x="287" y="172" text-anchor="middle">LeakyReLU</text>
+  <line class="flow" x1="236" y1="150" x2="242" y2="150"/>
+
+  <rect class="t-feat" x="334" y="88" width="40" height="124"/>
+  <text class="t2" x="354" y="228" text-anchor="middle">F₁ · 32×2H×2W</text>
+  <line class="flow" x1="330" y1="150" x2="332" y2="150"/>
+  <line class="flow" x1="374" y1="150" x2="380" y2="150"/>
+
+  <rect class="op" x="384" y="104" width="86" height="92" rx="5"/>
+  <text class="t1" x="427" y="127" text-anchor="middle">Residual</text>
+  <text class="t1" x="427" y="141" text-anchor="middle">head</text>
+  <text class="t2" x="427" y="157" text-anchor="middle">Conv 3×3</text>
+  <text class="t2" x="427" y="171" text-anchor="middle">LReLU · Conv 3×3</text>
+
+  <circle class="plus" cx="496" cy="150" r="13"/>
+  <text class="ptxt" x="496" y="155" text-anchor="middle">+</text>
+  <line class="flow" x1="470" y1="150" x2="481" y2="150"/>
+
+  <rect class="t-img" x="532" y="88" width="16" height="124"/>
+  <text class="t2" x="540" y="228" text-anchor="middle">I₁ · 3×2H×2W</text>
+  <line class="flow" x1="509" y1="150" x2="530" y2="150"/>
+
+  <!-- base 1: input -> bilinear 2x -> (+) -->
+  <path class="skip" d="M 50 190 L 50 256 L 496 256 L 496 163"/>
+  <rect class="lblbox" x="300" y="243" width="76" height="26"/>
+  <text class="t2" x="338" y="260" text-anchor="middle">Bilinear ↑2×</text>
+
+  <!-- supervision 1 -->
+  <line class="lossln" x1="540" y1="86" x2="540" y2="70"/>
+  <text class="loss" x="530" y="76" text-anchor="end">L1 (2×)</text>
+
+  <!-- ================= fusion ================= -->
+  <rect class="op" x="614" y="104" width="104" height="92" rx="5"/>
+  <text class="t1" x="666" y="127" text-anchor="middle">Feature</text>
+  <text class="t1" x="666" y="141" text-anchor="middle">fusion</text>
+  <text class="t2" x="666" y="157" text-anchor="middle">Concat → Conv 1×1</text>
+  <text class="t2" x="666" y="172" text-anchor="middle">LReLU → ResBlock</text>
+
+  <!-- F1 features branch to fusion (top route) -->
+  <path class="flow" d="M 354 86 L 354 56 L 640 56 L 640 102"/>
+  <!-- F0 feature skip to fusion -->
+  <path class="skip" d="M 216 108 L 216 44 L 690 44 L 690 102"/>
+  <text class="t2" x="222" y="38">skip (F₀)</text>
+
+  <!-- ================= stage 2 ================= -->
+  <rect class="op" x="756" y="104" width="78" height="92" rx="5"/>
+  <text class="t1" x="795" y="127" text-anchor="middle">Upsample</text>
+  <text class="t2" x="795" y="142" text-anchor="middle">Bilinear ↑2×</text>
+  <text class="t2" x="795" y="157" text-anchor="middle">Conv 3×3</text>
+  <text class="t2" x="795" y="172" text-anchor="middle">LeakyReLU</text>
+  <line class="flow" x1="718" y1="150" x2="754" y2="150"/>
+
+  <rect class="t-feat" x="848" y="70" width="40" height="160"/>
+  <text class="t2" x="868" y="248" text-anchor="middle">F₂ · 32×4H×4W</text>
+  <line class="flow" x1="834" y1="150" x2="846" y2="150"/>
+  <line class="flow" x1="888" y1="150" x2="896" y2="150"/>
+
+  <rect class="op" x="898" y="104" width="86" height="92" rx="5"/>
+  <text class="t1" x="941" y="127" text-anchor="middle">Residual</text>
+  <text class="t1" x="941" y="141" text-anchor="middle">head</text>
+  <text class="t2" x="941" y="157" text-anchor="middle">Conv 3×3</text>
+  <text class="t2" x="941" y="171" text-anchor="middle">LReLU · Conv 3×3</text>
+
+  <circle class="plus" cx="1008" cy="150" r="13"/>
+  <text class="ptxt" x="1008" y="155" text-anchor="middle">+</text>
+  <line class="flow" x1="984" y1="150" x2="995" y2="150"/>
+
+  <rect class="t-img" x="1044" y="70" width="16" height="160"/>
+  <text class="t2" x="1066" y="200">I₂ · 3×4H×4W</text>
+  <line class="flow" x1="1021" y1="150" x2="1042" y2="150"/>
+
+  <!-- base 2: I1 -> bilinear 2x -> (+) (top route) -->
+  <path class="skip" d="M 544 88 L 544 30 L 1008 30 L 1008 137"/>
+  <rect class="lblbox" x="924" y="58" width="76" height="26"/>
+  <text class="t2" x="962" y="75" text-anchor="middle">Bilinear ↑2×</text>
+
+  <!-- supervision 2 -->
+  <line class="lossln" x1="1052" y1="68" x2="1052" y2="52"/>
+  <text class="loss" x="1078" y="46" text-anchor="middle">L1 + SSIM (4×)</text>
+
+  <!-- ================= stage 3 ================= -->
+  <rect class="grp" x="390" y="330" width="420" height="200" rx="8"/>
+  <text class="t1" x="800" y="352" text-anchor="end">Stage 3 · 4× refine (no upsampling)</text>
+
+  <!-- stage2 features + image -> stage3 head -->
+  <path class="flow" d="M 1052 232 L 1052 296 L 454 296 L 454 380"/>
+  <text class="t2" x="756" y="288" text-anchor="middle">stage-2 features (32×4H×4W)</text>
+
+  <rect class="op" x="404" y="384" width="100" height="92" rx="5"/>
+  <text class="t1" x="454" y="407" text-anchor="middle">Residual</text>
+  <text class="t1" x="454" y="421" text-anchor="middle">head</text>
+  <text class="t2" x="454" y="437" text-anchor="middle">Conv 3×3</text>
+  <text class="t2" x="454" y="452" text-anchor="middle">LReLU · Conv 3×3</text>
+
+  <circle class="plus" cx="560" cy="430" r="13"/>
+  <text class="ptxt" x="560" y="435" text-anchor="middle">+</text>
+  <line class="flow" x1="504" y1="430" x2="545" y2="430"/>
+
+  <!-- base 3: I2 identity -> (+) (bottom route) -->
+  <circle cx="1052" cy="260" r="2.6" fill="#78909c"/>
+  <path class="skip" d="M 1052 260 L 1072 260 L 1072 548 L 560 548 L 560 443"/>
+  <rect class="lblbox" x="755" y="535" width="110" height="26"/>
+  <text class="t2" x="810" y="552" text-anchor="middle">base = I₂ (identity)</text>
+
+  <!-- output -->
+  <rect class="t-img" x="610" y="356" width="20" height="160"/>
+  <line class="flow" x1="573" y1="430" x2="608" y2="430"/>
+  <text class="t1" x="642" y="470">I₃ = I₂ + Δ₃</text>
+  <text class="t2" x="642" y="486">normal-light 4× output · 3×4H×4W</text>
+
+  <!-- final supervision -->
+  <line class="lossln" x1="630" y1="400" x2="688" y2="400"/>
+  <text class="loss" x="692" y="404">L1 + SSIM (final)</text>
+
+  <!-- ================= legend ================= -->
+  <rect class="t-feat" x="880" y="356" width="14" height="14"/>
+  <text class="t2" x="902" y="367">feature tensor</text>
+  <rect class="t-img" x="880" y="378" width="14" height="14"/>
+  <text class="t2" x="902" y="389">image tensor</text>
+  <rect class="op" x="878" y="400" width="18" height="12"/>
+  <text class="t2" x="902" y="409">operation</text>
+  <circle class="plus" cx="887" cy="428" r="7"/>
+  <text class="t2" x="902" y="432">residual add</text>
+  <line class="skip" x1="880" y1="448" x2="898" y2="448"/>
+  <text class="t2" x="902" y="452">base-image path</text>
+</svg>

@@ -6,7 +6,7 @@ permalink: /projects/huawei-hdr/
 track: nda
 category: industry
 sort_year: 2020
-listed: false
+listed: true
 role: "Project Lead"
 year: "2020–2021"
 icon: camera
